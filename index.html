@@ -1881,7 +1881,7 @@ var SSJ_GAL=(function(){
     var img=n.photo?'<button type="button" class="im" data-ph="'+esc(n.photo)+'" data-t="'+esc(n.title)+'">'+imgTag(n.photo,700,n.title)+'</button>':'';
     return '<article class="sn reveal'+(img?' has-img':'')+'">'+img+'<div class="bd">'+(n.date?'<span class="dt">'+esc(neDate(n.date))+'</span>':'')+
       '<h3>'+esc(n.title)+'</h3>'+(n.desc?'<p>'+esc(n.desc)+'</p>':'')+
-      (n.link?'<a class="more" href="'+esc(link(n.link))+'"'+(/^https?:/i.test(n.link)?' target="_blank" rel="noopener"':'')+'>'+esc(n.linkText||'थप विवरण')+' →</a>':'')+'</div></article>';
+      (n.link?'<a class="more" href="'+esc(link(n.link))+'"'+(/^https?:/i.test(n.link)?' target="_blank" rel="noopener"':'')+'>'+'<span>'+esc(n.linkText||'थप विवरण')+'</span> <span aria-hidden="true">→</span></a>':'')+'</div></article>';
   }
   function renderNotices(list){
     var sn=$('snList'), st=$('snState'), hn=$('hnList'), hs=$('home-notice');
