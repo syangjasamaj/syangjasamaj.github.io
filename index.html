@@ -624,6 +624,9 @@ a.ct:hover .go{color:var(--accent,var(--red));transform:translateX(3px)}
 
 /* ── माथि जाने बटन ───────────────────────────────── */
 .totop{position:fixed;right:18px;bottom:18px;z-index:90;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--on-dark-strong);box-shadow:var(--sh-3);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s,background .2s}
+.tohome{position:fixed;left:18px;bottom:18px;z-index:90;height:46px;display:inline-flex;align-items:center;gap:7px;padding:0 16px 0 13px;border-radius:999px;background:var(--red);color:#fff;font-weight:800;font-size:.9rem;text-decoration:none;box-shadow:var(--sh-3)}
+.tohome svg{width:20px;height:20px}
+.tohome:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .totop.on{opacity:1;pointer-events:auto;transform:none}
 .totop:hover{background:var(--red)}
 .totop svg{width:20px;height:20px}
@@ -1433,10 +1436,11 @@ html[lang="ja"] .kicker,html[lang="ja"] .count-tag,html[lang="ja"] .eyebrow,html
   </div>
 </footer>
 
+<a class="tohome" id="toHome" href="#top" aria-label="गृहपृष्ठ"><svg aria-hidden="true"><use href="#i-home"/></svg><span>गृहपृष्ठ</span></a>
 <button class="totop" id="toTop" type="button" aria-label="माथि जानुहोस्"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
 
-<script src="i18n.js?v=20261217b" defer></script>
-<script src="data.js?v=20261217b"></script>
+<script src="i18n.js?v=20261217d" defer></script>
+<script src="data.js?v=20261217d"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════
    मुख्य कोड — बदल्नु पर्दैन। सबै डाटा data.js मा छ।
