@@ -875,6 +875,7 @@ html[lang="ja"] .kicker,html[lang="ja"] .count-tag,html[lang="ja"] .eyebrow,html
       <h2>हाम्रो बारेमा थप जान्नुहोस्</h2>
     </div>
     <div class="quick-grid">
+      <a class="quick reveal" href="smarika.html"><span class="ico"><svg aria-hidden="true"><use href="#i-flag"/></svg></span><b>स्मारिका २०२७</b><span>गतिविधि, पदाधिकारी, प्रगति र टोली</span></a>
       <a class="quick reveal" href="#about"><span class="ico"><svg aria-hidden="true"><use href="#i-home"/></svg></span><b>हाम्रो परिचय</b><span>घरबाट टाढा, तर एक्लै होइन</span></a>
       <a class="quick reveal" href="#regions"><span class="ico"><svg aria-hidden="true"><use href="#i-map"/></svg></span><b>क्षेत्रीय संरचना</b><span>जापानभरि छ क्षेत्र</span></a>
       <a class="quick reveal" href="#work"><span class="ico"><svg aria-hidden="true"><use href="#i-sun"/></svg></span><b>हामी के गर्छौं</b><span>छ क्षेत्रमा हाम्रो काम</span></a>
@@ -902,7 +903,7 @@ html[lang="ja"] .kicker,html[lang="ja"] .count-tag,html[lang="ja"] .eyebrow,html
       </div>
       <div class="reveal">
         <div class="grid" style="grid-template-columns:1fr">
-          <article class="card"><div class="ico"><svg aria-hidden="true"><use href="#i-flag"/></svg></div><h3>स्थापना — १७ सेप्टेम्बर २०१२</h3><p>संस्थापक समिति गठन। संस्थापक अध्यक्ष जीवन न्यौपाने सहित २४ सदस्यीय पहिलो कार्यसमिति।</p></article>
+          <article class="card"><div class="ico"><svg aria-hidden="true"><use href="#i-flag"/></svg></div><h3>स्थापना — १७ सेप्टेम्बर २०१२</h3><p>संस्थापक समिति गठन। संस्थापक अध्यक्ष जिवन न्यौपाने सहित २४ सदस्यीय पहिलो कार्यसमिति।</p></article>
           <article class="card"><div class="ico"><svg aria-hidden="true"><use href="#i-map"/></svg></div><h3>जापानभरि छ क्षेत्र</h3><p>केन्द्रीय समितिसँगै हरेक क्षेत्रमा आफ्नै कार्यसमिति छ, जसले त्यही क्षेत्रका सदस्यहरूको काम हेर्छ।</p></article>
           <article class="card"><div class="ico"><svg aria-hidden="true"><use href="#i-hand"/></svg></div><h3>सहयोग, राहत र उद्धार</h3><p>हाम्रो राहत कोष सदस्यहरूको योगदान र कार्यक्रमहरूको बचत रकमबाट बन्छ।</p></article>
         </div>
@@ -1573,7 +1574,7 @@ var S=(typeof SITE!=='undefined')?SITE:{};
     elWhen.textContent=main.when||'';
     elWhere.innerHTML=(main.venue?'<span class="jp">'+esc(main.venue)+'</span>':'')+(main.city?' · '+esc(main.city):'');
     var bh='';
-    if(main.link)   bh+='<a href="'+esc(main.link)+'" class="btn btn-dark">कार्यक्रम विवरण</a>';
+    if(main.link)   bh+='<a href="'+esc(main.link)+'" class="btn btn-dark">'+esc(main.linkText||'कार्यक्रम विवरण')+'</a>';
     if(main.poster) bh+='<a href="'+esc(main.poster)+'" target="_blank" rel="noopener" class="btn btn-dark">पोस्टर हेर्नुहोस्</a>';
     bh+='<a href="mailto:'+esc(S.email||'')+'" class="btn btn-fill">सम्पर्क / प्रायोजक</a>';
     elBtns.innerHTML=bh;
@@ -1602,6 +1603,7 @@ var S=(typeof SITE!=='undefined')?SITE:{};
   function tick(){
     if(!EVENT){ if(el.clock) el.clock.hidden=true; return true; }
     var n=new Date(), st=status(main,n);
+    if(main.tbd && st==='upcoming'){ el.clock.hidden=true; el.today.hidden=true; el.done.hidden=true; if(elTag) elTag.textContent='आगामी कार्यक्रम'; return true; }
     if(st==='upcoming'){
       el.today.hidden=true; el.done.hidden=true; el.clock.hidden=false;
       var sec=Math.max(0,Math.floor((EVENT-n)/1000));
