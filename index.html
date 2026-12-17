@@ -327,6 +327,38 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:800;line-height:1.25;letter-s
 .tl-item .tl-ph{margin-top:14px;border-radius:var(--r-s);overflow:hidden;max-width:420px}
 .tl-item .tl-ph img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .tl-more{margin-top:26px;text-align:center}
+/* ── क्षेत्र र इतिहासका बाकस — परिचयका जस्तै रङ भरिएको ── */
+.regions .region{--c1:#24407A;--c2:#3B5FA6}
+.regions .region:nth-child(6n+2){--c1:#B37414;--c2:#D9952E}
+.regions .region:nth-child(6n+3){--c1:#2F6B4F;--c2:#3F8A66}
+.regions .region:nth-child(6n+4){--c1:#24407A;--c2:#3B5FA6}
+.regions .region:nth-child(6n+5){--c1:#5B2A86;--c2:#7A47A8}
+.regions .region:nth-child(6n+6){--c1:#1F6E7A;--c2:#2E8C99}
+.regions .region.is-hq{--c1:#C4123F;--c2:#DF3A63}
+.region{color:#fff;border:0;background:linear-gradient(135deg,var(--c1) 0%,var(--c2) 100%)!important;box-shadow:var(--sh-2)}
+.region::before{left:auto;right:-30px;top:-30px;bottom:auto;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14);pointer-events:none}
+.region h3{color:#fff}
+.region .rn{background:#fff;color:var(--c1)}
+.region .jp{color:#fff;background:rgba(255,255,255,.2)!important}
+.region .lead{color:rgba(255,255,255,.95)}
+.region .lead::before{background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.region .est{color:#fff;background:rgba(0,0,0,.18)}
+.region.is-hq .badge-hq{background:#fff;color:var(--red)}
+.tl-item{--c1:#24407A;--c2:#3B5FA6}
+.tl-item:nth-child(5n+2){--c1:#2F6B4F;--c2:#3F8A66}
+.tl-item:nth-child(5n+3){--c1:#B37414;--c2:#D9952E}
+.tl-item:nth-child(5n+4){--c1:#5B2A86;--c2:#7A47A8}
+.tl-item:nth-child(5n+5){--c1:#1F6E7A;--c2:#2E8C99}
+.tl-item.is-big{--c1:#C4123F;--c2:#DF3A63}
+.tl-card,.tl-item.is-big .tl-card{position:relative;overflow:hidden;border:0;background:linear-gradient(135deg,var(--c1) 0%,var(--c2) 100%);box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.tl-card::before{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.13);pointer-events:none}
+.tl-card:hover{background:linear-gradient(135deg,var(--c1) 0%,var(--c2) 100%);transform:translateX(4px)}
+.tl-item h3{color:#fff;position:relative}
+.tl-item p{color:rgba(255,255,255,.92);position:relative}
+.tl-item .tl-ph{position:relative}
+.tl-item::before{background:var(--c2)}
+.tl-item.is-big::before{background:var(--red)}
+
 
 /* ── कार्यसमिति ───────────────────────────────────── */
 .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 8px;margin-bottom:22px;-webkit-overflow-scrolling:touch}
@@ -695,6 +727,7 @@ a.ct:hover .go{color:var(--accent,var(--red));transform:translateX(3px)}
 .rip{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);pointer-events:none;animation:rip .6s ease-out forwards}
 @keyframes rip{to{transform:scale(4);opacity:0}}
 .btn,.galb,.tab,.sn,.rp,.quick{position:relative;overflow:hidden}
+.tab,.galb,.btn{flex-shrink:0}
 .btn:active,.tab:active{transform:scale(.96)}
 .reveal{transition-duration:.9s}
 .reveal.on.d1{transition-delay:.08s}.reveal.on.d2{transition-delay:.16s}.reveal.on.d3{transition-delay:.24s}
