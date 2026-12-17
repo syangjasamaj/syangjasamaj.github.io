@@ -327,6 +327,49 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:800;line-height:1.25;letter-s
 .tl-item .tl-ph{margin-top:14px;border-radius:var(--r-s);overflow:hidden;max-width:420px}
 .tl-item .tl-ph img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .tl-more{margin-top:26px;text-align:center}
+/* ── स्याङ्जा परिचय — रङीन बाकस र चल्ने फोटो ── */
+#syangja .fact{--c1:#2F6B4F;--c2:#3F8A66;border:0;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:var(--sh-2);position:relative;overflow:hidden}
+#syangja .fact:nth-child(6n+2){--c1:#B37414;--c2:#D9952E}
+#syangja .fact:nth-child(6n+3){--c1:#24407A;--c2:#3B5FA6}
+#syangja .fact:nth-child(6n+4){--c1:#C4123F;--c2:#DF3A63}
+#syangja .fact:nth-child(6n+5){--c1:#5B2A86;--c2:#7A47A8}
+#syangja .fact:nth-child(6n+6){--c1:#1F6E7A;--c2:#2E8C99}
+#syangja .fact::before{content:"";position:absolute;right:-26px;top:-26px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.14)}
+#syangja .fact .k{color:rgba(255,255,255,.85);position:relative}
+#syangja .fact .v{color:#fff;position:relative}
+#syangja .info li{--c1:#24407A;--c2:#3B5FA6;border:0;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:var(--sh-2)}
+#syangja .info li:nth-child(6n+2){--c1:#C4123F;--c2:#DF3A63}
+#syangja .info li:nth-child(6n+3){--c1:#2F6B4F;--c2:#3F8A66}
+#syangja .info li:nth-child(6n+4){--c1:#B37414;--c2:#D9952E}
+#syangja .info li:nth-child(6n+5){--c1:#5B2A86;--c2:#7A47A8}
+#syangja .info li:nth-child(6n+6){--c1:#1F6E7A;--c2:#2E8C99}
+#syangja .info .k{color:rgba(255,255,255,.85)}
+#syangja .info .v{color:#fff}
+#syangja .info .v a{color:#FFE29A}
+#syangja .syj-prose{border:0;color:#fff;background:linear-gradient(135deg,#2F6B4F,#3F8A66);box-shadow:var(--sh-2)}
+#syangja .syj-prose p,#syangja .syj-prose strong,#syangja .syj-prose b{color:#fff}
+#syangja .syj-prose a{color:#FFE29A}
+.pl-grid .pl-card{--c1:#24407A;--c2:#3B5FA6;border:0;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:var(--sh-2)}
+.pl-grid .pl-card:nth-child(6n+2){--c1:#C4123F;--c2:#DF3A63}
+.pl-grid .pl-card:nth-child(6n+3){--c1:#2F6B4F;--c2:#3F8A66}
+.pl-grid .pl-card:nth-child(6n+4){--c1:#B37414;--c2:#D9952E}
+.pl-grid .pl-card:nth-child(6n+5){--c1:#5B2A86;--c2:#7A47A8}
+.pl-grid .pl-card:nth-child(6n+6){--c1:#1F6E7A;--c2:#2E8C99}
+.pl-card .bd{position:relative;overflow:hidden}
+.pl-card .bd::before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.13)}
+.pl-grid .pl-card h3{color:#fff;position:relative}
+.pl-grid .pl-card .lead{color:rgba(255,255,255,.92);position:relative}
+.pl-strip{padding:4px 4px 0}
+.pl-card .pl-main img.px{opacity:0;transition:opacity 1.3s ease}
+.pl-card .pl-main img.px.on{opacity:1;animation:kenburns 7s ease-out both}
+.pl-card:hover .pl-main img.px.on{transform:none}
+.syj-hero img.px{opacity:0;transition:opacity 1.5s ease}
+.syj-hero img.px.on{opacity:1;animation:kenburns 8s ease-out both}
+.syj-hero .cap b{transition:opacity .5s}
+.syj-dots{position:absolute;right:16px;bottom:16px;z-index:3;display:flex;gap:6px}
+.syj-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:.3s}
+.syj-dots i.on{background:#fff;width:18px;border-radius:4px}
+
 /* ── क्षेत्र र इतिहासका बाकस — परिचयका जस्तै रङ भरिएको ── */
 .regions .region{--c1:#24407A;--c2:#3B5FA6}
 .regions .region:nth-child(6n+2){--c1:#B37414;--c2:#D9952E}
@@ -2069,6 +2112,40 @@ var SSJ_GAL=(function(){
   });
   Array.prototype.forEach.call(g.querySelectorAll('.pl-card'),function(c){ c.setAttribute('tabindex','0'); c.setAttribute('role','button'); });
   g.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ') && e.target.classList.contains('pl-card')){ e.preventDefault(); e.target.click(); } });
+})();
+
+
+/* ── स्याङ्जा: चल्ने फोटोहरू ─────────────────────── */
+(function(){
+  var g=$('plGrid'); if(!g) return;
+  var cards=[].slice.call(g.querySelectorAll('.pl-card'));
+  /* हरेक ठाउँको मुख्य फोटो आफैँ बदलिने */
+  cards.forEach(function(c,ci){
+    var main=c.querySelector('.pl-main'); if(!main) return;
+    var ph=(c.getAttribute('data-photos')||'').split(',').filter(Boolean); if(ph.length<2) return;
+    var first=main.querySelector('img'); if(!first) return;
+    first.classList.add('px','on'); first.setAttribute('data-i','0');
+    var imgs=[first];
+    ph.slice(1).forEach(function(src,k){ var im=document.createElement('img'); im.src=src; im.alt=''; im.loading='lazy'; im.decoding='async'; im.className='px'; im.setAttribute('data-i',String(k+1)); main.insertBefore(im,first.nextSibling&&imgs.length?imgs[imgs.length-1].nextSibling:null); imgs.push(im); });
+    var i=0;
+    setTimeout(function(){ setInterval(function(){ imgs[i].classList.remove('on'); i=(i+1)%imgs.length; imgs[i].classList.add('on'); },5200); }, 900*ci);
+  });
+  /* माथिको ठूलो फोटोमा सबै ठाउँका फोटो पालैपालो */
+  var hero=document.querySelector('.syj-hero'); if(!hero) return;
+  var base=hero.querySelector('img'), capB=hero.querySelector('.cap b'), capS=hero.querySelector('.cap span');
+  var list=[]; cards.forEach(function(c){ var ph=(c.getAttribute('data-photos')||'').split(',').filter(Boolean); if(ph[0]) list.push([ph[0],c.getAttribute('data-title')||'']); });
+  if(!base||list.length<2) return;
+  var defB=capB?capB.textContent:'', defS=capS?capS.textContent:'';
+  var slides=[[base.getAttribute('src'),'']].concat(list), els=[];
+  base.classList.add('px','on'); els.push(base);
+  slides.slice(1).forEach(function(sl){ var im=document.createElement('img'); im.src=sl[0]; im.alt=''; im.loading='lazy'; im.decoding='async'; im.className='px'; hero.insertBefore(im,hero.querySelector('.cap')); els.push(im); });
+  var dots=document.createElement('div'); dots.className='syj-dots'; dots.innerHTML=slides.map(function(_,k){return '<i'+(k?'':' class="on"')+'></i>';}).join(''); hero.appendChild(dots);
+  var di=dots.children, j=0;
+  setInterval(function(){
+    els[j].classList.remove('on'); di[j].classList.remove('on');
+    j=(j+1)%els.length; els[j].classList.add('on'); di[j].classList.add('on');
+    var T=function(x){return window.SSJ&&SSJ.t?SSJ.t(x):x;}; var t=slides[j][1]; if(capB) capB.textContent=T(t||defB); if(capS) capS.textContent=T(t?defB:defS);
+  },6000);
 })();
 
 /* ── नेपाली पात्रो (विक्रम सम्वत्) ──────────────────
