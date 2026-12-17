@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /editor.html
 
-Sitemap: https://syangjasamajjapan.org/sitemap.xml
+Sitemap: https://syangjasamaj.github.io/sitemap.xml
