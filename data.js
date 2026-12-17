@@ -759,7 +759,7 @@ var EVENTS = [
 var GALLERY = [
  {
   "title": "स्याङ्जा–१ का सांसद डा. धनञ्जय रेग्मीसँग भेटघाट",
-  "date": "२०२६",
+  "date": "१ नोभेम्बर २०२६",
   "years": "२०२५–२०२७",
   "desc": "जापान भ्रमणमा आउनुभएका सांसद डा. धनञ्जय रेग्मीसँग जापान–नेपाल पर्यटन र स्याङ्जा जिल्लाको विकासबारे भेटघाट तथा परामर्श।",
   "cover": "",
@@ -768,7 +768,8 @@ var GALLERY = [
    "photos/gallery/regmi-2.jpg",
    "photos/gallery/regmi-3.jpg",
    "photos/gallery/regmi-4.jpg",
-   "photos/gallery/regmi-5.jpg"
+   "photos/gallery/regmi-5.jpg",
+   "photos/gallery/regmi-6.jpg"
   ],
   "fb": ""
  },
@@ -786,6 +787,30 @@ var GALLERY = [
   "fb": ""
  },
  {
+  "title": "तिहार — देउसी–भैलो २०२६",
+  "date": "नोभेम्बर २०२६",
+  "years": "२०२५–२०२७",
+  "desc": "तिहारको अवसरमा देउसी–भैलो कार्यक्रम।",
+  "cover": "",
+  "photos": [
+   "photos/gallery/deusi26-1.jpg"
+  ],
+  "fb": ""
+ },
+ {
+  "title": "१४औँ वार्षिक उत्सव एवं स्थापना दिवस",
+  "date": "सेप्टेम्बर २०२६",
+  "years": "२०२५–२०२७",
+  "desc": "स्याङ्जा समाज जापानको १४औँ वार्षिक उत्सव एवं स्थापना दिवस समारोह।",
+  "cover": "",
+  "photos": [
+   "photos/gallery/sthapana14-1.jpg",
+   "photos/gallery/sthapana14-2.jpg",
+   "photos/gallery/sthapana14-3.jpg"
+  ],
+  "fb": ""
+ },
+ {
   "title": "तीज धमाका २०२६",
   "date": "१३ सेप्टेम्बर २०२६",
   "years": "२०२५–२०२७",
@@ -794,7 +819,22 @@ var GALLERY = [
   "photos": [
    "photos/gallery/teej26-1.jpg",
    "photos/gallery/teej26-2.jpg",
-   "photos/gallery/teej26-3.jpg"
+   "photos/gallery/teej26-3.jpg",
+   "photos/gallery/teej26-4.jpg",
+   "photos/gallery/teej26-5.jpg",
+   "photos/gallery/teej26-6.jpg"
+  ],
+  "fb": ""
+ },
+ {
+  "title": "नेपाल फेस्टिभल तथा मेला",
+  "date": "२०२५–२०२६",
+  "years": "२०२५–२०२७",
+  "desc": "जापानमा आयोजित नेपाल फेस्टिभल र मेलामा स्याङ्जा समाज जापानको सहभागिता।",
+  "cover": "",
+  "photos": [
+   "photos/gallery/mela-2.jpg",
+   "photos/gallery/mela-1.jpg"
   ],
   "fb": ""
  },
@@ -809,7 +849,11 @@ var GALLERY = [
    "photos/gallery/bbq26-2.jpg",
    "photos/gallery/bbq26-3.jpg",
    "photos/gallery/bbq26-4.jpg",
-   "photos/gallery/bbq26-5.jpg"
+   "photos/gallery/bbq26-5.jpg",
+   "photos/gallery/bbq26-6.jpg",
+   "photos/gallery/bbq26-7.jpg",
+   "photos/gallery/bbq26-8.jpg",
+   "photos/gallery/bbq26-9.jpg"
   ],
   "fb": ""
  },
@@ -820,6 +864,7 @@ var GALLERY = [
   "desc": "名古屋国際センター（なごやこくさいセンター）मा सम्पन्न। व्यवस्थापक: क्षेत्रीय समिति नागोया।",
   "cover": "",
   "photos": [
+   "photos/gallery/agm15-7.jpg",
    "photos/gallery/agm15-4.jpg",
    "photos/gallery/agm15-5.jpg",
    "photos/gallery/agm15-6.jpg",
@@ -836,6 +881,18 @@ var GALLERY = [
   "desc": "जापानी रेडक्रससँगको सहकार्यमा, लगभग १६५ जनाको सहभागिता।",
   "cover": "",
   "photos": [],
+  "fb": ""
+ },
+ {
+  "title": "रक्तदान कार्यक्रम",
+  "date": "२०२६",
+  "years": "२०२५–२०२७",
+  "desc": "\"Give Blood Save Life\" — जापानी रेडक्रससँगको सहकार्यमा स्याङ्जा समाज जापानको रक्तदान कार्यक्रम।",
+  "cover": "",
+  "photos": [
+   "photos/gallery/blood-2.jpg",
+   "photos/gallery/blood-1.jpg"
+  ],
   "fb": ""
  },
  {
@@ -857,7 +914,8 @@ var GALLERY = [
   "desc": "कोषाध्यक्ष सारा श्रेष्ठको संयोजनमा सम्पन्न।",
   "cover": "",
   "photos": [
-   "photos/gallery/teej25-1.jpg"
+   "photos/gallery/teej25-1.jpg",
+   "photos/gallery/teej25-2.jpg"
   ],
   "fb": ""
  },
@@ -879,7 +937,9 @@ var GALLERY = [
   "years": "२०२५–२०२७",
   "desc": "२४३ जनाको उल्लेखनीय सहभागिता। संयोजक: उपाध्यक्ष मणि भट्टराई।",
   "cover": "",
-  "photos": [],
+  "photos": [
+   "photos/gallery/bbq25-1.jpg"
+  ],
   "fb": ""
  },
  {
@@ -894,6 +954,17 @@ var GALLERY = [
   "fb": ""
  },
  {
+  "title": "प्रथम एशिया प्यासिफिक भेला — स्याङ्जा वेलफेयर कम्युनिटी",
+  "date": "२०२५",
+  "years": "२०२५–२०२७",
+  "desc": "स्याङ्जा वेलफेयर कम्युनिटी इन्टरनेसनलको प्रथम एशिया प्यासिफिक भेलामा सहभागिता।",
+  "cover": "",
+  "photos": [
+   "photos/gallery/swc25-1.jpg"
+  ],
+  "fb": ""
+ },
+ {
   "title": "सातौं अधिवेशन",
   "date": "२३ मार्च २०२५",
   "years": "२०२५–२०२७",
@@ -901,7 +972,20 @@ var GALLERY = [
   "cover": "",
   "photos": [
    "photos/gallery/adh7-1.jpg",
-   "photos/gallery/adh7-2.jpg"
+   "photos/gallery/adh7-2.jpg",
+   "photos/gallery/adh7-3.jpg"
+  ],
+  "fb": ""
+ },
+ {
+  "title": "१३औँ वार्षिक साधारण सभा — शिजुओका",
+  "date": "३१ मार्च २०२४",
+  "years": "२०२३–२०२५",
+  "desc": "स्याङ्जा समाज जापानको १३औँ वार्षिक साधारण सभा, शिजुओका।",
+  "cover": "",
+  "photos": [
+   "photos/gallery/agm13-2.jpg",
+   "photos/gallery/agm13-1.jpg"
   ],
   "fb": ""
  },
@@ -913,6 +997,35 @@ var GALLERY = [
   "cover": "",
   "photos": [
    "photos/gallery/gunma1-1.jpg"
+  ],
+  "fb": ""
+ },
+ {
+  "title": "खेलकुद — फुटबल तथा भलिबल",
+  "date": "२०२५–२०२६",
+  "years": "२०२५–२०२७",
+  "desc": "समाजका युवा खेलाडीहरूको फुटबल तथा भलिबल प्रतियोगिता सहभागिता।",
+  "cover": "",
+  "photos": [
+   "photos/gallery/khel-1.jpg",
+   "photos/gallery/khel-2.jpg"
+  ],
+  "fb": ""
+ },
+ {
+  "title": "बैठक, भेटघाट तथा सम्मान",
+  "date": "२०२४–२०२६",
+  "years": "२०२५–२०२७",
+  "desc": "कार्यसमितिका बैठक, भेटघाट, कार्यक्रम तयारी तथा सम्मानका क्षणहरू।",
+  "cover": "",
+  "photos": [
+   "photos/gallery/bhet-1.jpg",
+   "photos/gallery/bhet-2.jpg",
+   "photos/gallery/bhet-3.jpg",
+   "photos/gallery/bhet-4.jpg",
+   "photos/gallery/bhet-5.jpg",
+   "photos/gallery/bhet-6.jpg",
+   "photos/gallery/bhet-7.jpg"
   ],
   "fb": ""
  },
