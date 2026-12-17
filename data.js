@@ -773,6 +773,32 @@ var GALLERY = [
   "fb": ""
  },
  {
+  "title": "समाजको भेला तथा सम्मान कार्यक्रम — २०२६",
+  "date": "२०२६",
+  "years": "२०२५–२०२७",
+  "desc": "स्याङ्जा समाज जापानको भेला, खादा तथा सम्मान कार्यक्रम।",
+  "cover": "",
+  "photos": [
+   "photos/gallery/sabha26-1.jpg",
+   "photos/gallery/sabha26-2.jpg",
+   "photos/gallery/sabha26-3.jpg"
+  ],
+  "fb": ""
+ },
+ {
+  "title": "तीज धमाका २०२६",
+  "date": "१३ सेप्टेम्बर २०२६",
+  "years": "२०२५–२०२७",
+  "desc": "宮地楽器ホール（みやじがっきホール）, 小金井（こがねい）मा सम्पन्न। सह–आयोजक: आँधीखोला तमु (गुरुङ) समाज जापान।",
+  "cover": "",
+  "photos": [
+   "photos/gallery/teej26-1.jpg",
+   "photos/gallery/teej26-2.jpg",
+   "photos/gallery/teej26-3.jpg"
+  ],
+  "fb": ""
+ },
+ {
   "title": "BBQ बनभोज — इचिकावा",
   "date": "१७ मे २०२६",
   "years": "२०२५–२०२७",
@@ -780,7 +806,10 @@ var GALLERY = [
   "cover": "",
   "photos": [
    "photos/gallery/bbq26-1.jpg",
-   "photos/gallery/bbq26-2.jpg"
+   "photos/gallery/bbq26-2.jpg",
+   "photos/gallery/bbq26-3.jpg",
+   "photos/gallery/bbq26-4.jpg",
+   "photos/gallery/bbq26-5.jpg"
   ],
   "fb": ""
  },
@@ -791,6 +820,9 @@ var GALLERY = [
   "desc": "名古屋国際センター（なごやこくさいセンター）मा सम्पन्न। व्यवस्थापक: क्षेत्रीय समिति नागोया।",
   "cover": "",
   "photos": [
+   "photos/gallery/agm15-4.jpg",
+   "photos/gallery/agm15-5.jpg",
+   "photos/gallery/agm15-6.jpg",
    "photos/gallery/agm15-1.jpg",
    "photos/gallery/agm15-2.jpg",
    "photos/gallery/agm15-3.jpg"
@@ -813,6 +845,7 @@ var GALLERY = [
   "desc": "स्याङ्जा समाज जापान एवं सांस्कृतिक समूहद्वारा आयोजित — Rhino Kitchen, 巣鴨（すがも）, टोकियो।",
   "cover": "",
   "photos": [
+   "photos/gallery/deusi25-2.jpg",
    "photos/gallery/deusi25-1.jpg"
   ],
   "fb": ""
@@ -823,7 +856,9 @@ var GALLERY = [
   "years": "२०२५–२०२७",
   "desc": "कोषाध्यक्ष सारा श्रेष्ठको संयोजनमा सम्पन्न।",
   "cover": "",
-  "photos": [],
+  "photos": [
+   "photos/gallery/teej25-1.jpg"
+  ],
   "fb": ""
  },
  {
