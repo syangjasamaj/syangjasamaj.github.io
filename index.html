@@ -157,7 +157,9 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:800;line-height:1.25;letter-s
 .top{position:sticky;top:0;z-index:100;background:rgba(253,248,238,.86);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);transition:box-shadow .25s}
 .top.scrolled{box-shadow:0 6px 24px rgba(26,20,40,.08)}
 .top-in{display:flex;align-items:center;gap:12px;height:var(--header-h)}
-.mark{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;min-width:0}
+.mark{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:1;min-width:0}
+.top .mark .t b,.top .mark .t small{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){html[lang="ja"] .top .mark .t b,html[lang="en"] .top .mark .t b{font-size:.8rem}html[lang="ja"] .top .mark .t small,html[lang="en"] .top .mark .t small{font-size:.5rem;letter-spacing:.08em}}
 .mark img{width:42px;height:42px;border-radius:50%;box-shadow:0 2px 8px rgba(26,20,40,.22);flex-shrink:0;transition:transform .5s var(--ease)}
 .mark:hover img{transform:rotate(-8deg) scale(1.05)}
 .mark .t{display:flex;flex-direction:column;line-height:1.15;min-width:0}
@@ -624,9 +626,6 @@ a.ct:hover .go{color:var(--accent,var(--red));transform:translateX(3px)}
 
 /* ── माथि जाने बटन ───────────────────────────────── */
 .totop{position:fixed;right:18px;bottom:18px;z-index:90;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--on-dark-strong);box-shadow:var(--sh-3);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s,background .2s}
-.tohome{position:fixed;left:18px;bottom:18px;z-index:90;height:46px;display:inline-flex;align-items:center;gap:7px;padding:0 16px 0 13px;border-radius:999px;background:var(--red);color:#fff;font-weight:800;font-size:.9rem;text-decoration:none;box-shadow:var(--sh-3)}
-.tohome svg{width:20px;height:20px}
-.tohome:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pw-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:38px;margin-bottom:14px}
 .pw-head h3{font-size:1.2rem}
 .pw-head span{color:var(--ink-soft);font-size:.88rem;font-weight:600}
@@ -656,6 +655,59 @@ a.ct:hover .go{color:var(--accent,var(--red));transform:translateX(3px)}
 .rp .yr{font-size:.76rem;font-weight:700;color:var(--red)}
 .rp h3{font-size:1rem;line-height:1.4}
 .rp p{font-size:.86rem;color:var(--ink-soft)}
+/* ── मोसन तथा नयाँ डिजाइन ── */
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-bg .sl{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s ease;transform:scale(1.04)}
+.hero-bg .sl.on{opacity:1;animation:kenburns 9s ease-out both}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,20,40,.72) 0%,rgba(26,20,40,.62) 40%,rgba(26,20,40,.9) 100%),radial-gradient(120% 80% at 50% 30%,rgba(196,18,63,.18),transparent 70%)}
+@keyframes kenburns{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.16) translate(-1.5%,-1.5%)}}
+.hero .pat,.hero .mandala{z-index:1}
+.hero::before{z-index:1}
+.hero-dots{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:3;display:flex;gap:7px}
+.hero-dots i{width:7px;height:7px;border-radius:50%;background:rgba(253,248,238,.35);transition:all .4s}
+.hero-dots i.on{width:22px;border-radius:6px;background:var(--gold)}
+.marq{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marq+.marq{margin-top:10px}
+.marq .trk{display:flex;gap:10px;width:max-content;animation:marq 48s linear infinite}
+.marq.rev .trk{animation-direction:reverse;animation-duration:56s}
+.marq:hover .trk,.marq.hold .trk{animation-play-state:paused}
+.marq button{flex:none;width:clamp(150px,38vw,260px);aspect-ratio:4/3;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--cream-2);box-shadow:var(--sh-1);transition:transform .35s var(--ease),box-shadow .35s}
+.marq button img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.marq button:hover{transform:translateY(-4px);box-shadow:var(--sh-3)}
+.marq button:hover img{transform:scale(1.08)}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.gshow{position:relative;border-radius:var(--r-l,22px);overflow:hidden;aspect-ratio:16/9;max-height:520px;width:100%;margin-bottom:22px;background:#1A1428;box-shadow:var(--sh-3)}
+.gshow:empty{display:none}
+.gshow .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.gshow .sl.on{opacity:1}
+.gshow .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.gshow .sl.on img{animation:kenburns 7s ease-out both}
+.gshow .cap{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;background:linear-gradient(transparent,rgba(20,14,32,.88));color:#fff;z-index:2}
+.gshow .cap b{display:block;font-size:clamp(1rem,3.4vw,1.3rem);line-height:1.4}
+.gshow .cap span{font-size:.8rem;color:var(--gold);font-weight:700}
+.gshow .cap.in b,.gshow .cap.in span{animation:rise .7s var(--ease) both}
+.gshow .gbtn{position:absolute;top:38%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(20,14,32,.45);color:#fff;font-size:1.2rem;cursor:pointer;backdrop-filter:blur(4px);transition:background .25s,transform .25s}
+.gshow .gbtn:hover{background:var(--red);transform:translateY(-50%) scale(1.08)}
+.gshow .gp{left:10px}.gshow .gn{right:10px}
+.gshow .bar{position:absolute;left:0;top:0;height:3px;background:var(--gold);z-index:3;width:0}
+.gshow .bar.run{animation:bar 5s linear forwards}
+@keyframes bar{to{width:100%}}
+.rip{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);pointer-events:none;animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.btn,.galb,.tab,.sn,.rp,.quick{position:relative;overflow:hidden}
+.btn:active,.tab:active{transform:scale(.96)}
+.reveal{transition-duration:.9s}
+.reveal.on.d1{transition-delay:.08s}.reveal.on.d2{transition-delay:.16s}.reveal.on.d3{transition-delay:.24s}
+.galb{transform-style:preserve-3d}
+.galb.reveal{transform:translateY(26px) scale(.98)}
+.galb.reveal.on{transform:none}
+.sec-head h2::after{content:"";display:block;width:0;height:3px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--gold));transition:width 1s var(--ease) .2s}
+.sec-head.on h2::after{width:64px}
+.sec-head[style*="center"] h2::after{margin-left:auto;margin-right:auto}
+.stat{transition:transform .3s var(--ease)}
+.stat:hover{transform:translateY(-4px)}
+.nav-home{display:none}
+@media(max-width:1099px){.nav-home{display:block;font-weight:800}}
 .totop.on{opacity:1;pointer-events:auto;transform:none}
 .totop:hover{background:var(--red)}
 .totop svg{width:20px;height:20px}
@@ -665,11 +717,7 @@ a.ct:hover .go{color:var(--accent,var(--red));transform:translateX(3px)}
 .reveal.on{opacity:1;transform:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
 .sec-ink :focus-visible,.hero :focus-visible,.foot :focus-visible{outline-color:#fff}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none}
-  .hero-logo img,.hero .mandala,.hero-logo::before,.hero-logo::after,.count-tag::before{animation:none!important}
-}
+
 
 /* ── भाषा अनुसार टाइपोग्राफी ───────────────────────── */
 html[lang="en"] body{font-family:var(--latin);line-height:1.72}
@@ -813,6 +861,7 @@ html[lang="ja"] .kicker,html[lang="ja"] .count-tag,html[lang="ja"] .eyebrow,html
       <span class="t"><b>स्याङ्जा समाज जापान</b><small translate="no">Syangja Community Japan</small></span>
     </a>
     <nav class="nav" id="mainNav" aria-label="मुख्य मेनु">
+      <a href="#top" class="nav-home">🏠 गृहपृष्ठ</a>
       <a href="#teej">कार्यक्रम</a>
       <a href="#about">परिचय</a>
       <a href="#regions">क्षेत्र</a>
@@ -846,6 +895,7 @@ html[lang="ja"] .kicker,html[lang="ja"] .count-tag,html[lang="ja"] .eyebrow,html
 
 <!-- ═══ हिरो ═══ -->
 <section class="hero" id="top">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
   <div class="pat" aria-hidden="true"></div>
   <svg class="mandala" aria-hidden="true" style="color:#E9A020"><use href="#i-mandala"/></svg>
   <div class="wrap hero-in">
@@ -913,7 +963,7 @@ html[lang="ja"] .kicker,html[lang="ja"] .count-tag,html[lang="ja"] .eyebrow,html
 <section class="sec is-empty" id="home-photos" aria-label="पछिल्ला फोटो">
   <div class="wrap">
     <div class="sec-head reveal"><span class="kicker">ग्यालरी</span><h2>पछिल्ला तस्बिरहरू</h2></div>
-    <div class="pw" id="hpWall"></div>
+    <div id="hpWall"></div>
     <div class="hn-foot"><a href="#gallery" class="btn btn-dark">सबै फोटो हेर्नुहोस्</a></div>
   </div>
 </section>
@@ -1240,6 +1290,7 @@ html[lang="ja"] .kicker,html[lang="ja"] .count-tag,html[lang="ja"] .eyebrow,html
       <h2>ग्यालरी</h2>
       <p>संस्थाले आयोजना गरेका कार्यक्रमहरूका सम्झनाहरू। वर्ष/कार्यकाल अनुसार छान्न सकिन्छ।</p>
     </div>
+    <div class="gshow reveal" id="gShow" aria-label="छानिएका तस्बिरहरू"></div>
     <div class="tabs" id="gFil" role="tablist" aria-label="ग्यालरी फिल्टर"></div>
     <div class="g-grid" id="gGrid"></div>
     <div id="gEmpty" class="state" hidden>यो कार्यकालको album अझै थपिएको छैन।</div>
@@ -1512,11 +1563,10 @@ html[lang="ja"] .kicker,html[lang="ja"] .count-tag,html[lang="ja"] .eyebrow,html
   </div>
 </footer>
 
-<a class="tohome" id="toHome" href="#top" aria-label="गृहपृष्ठ"><svg aria-hidden="true"><use href="#i-home"/></svg><span>गृहपृष्ठ</span></a>
-<button class="totop" id="toTop" type="button" aria-label="माथि जानुहोस्"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+<a class="totop" id="toTop" href="#top" aria-label="गृहपृष्ठ" title="गृहपृष्ठ"><svg aria-hidden="true"><use href="#i-home"/></svg></a>
 
-<script src="i18n.js?v=20261217h" defer></script>
-<script src="data.js?v=20261217h"></script>
+<script src="i18n.js?v=20261217i" defer></script>
+<script src="data.js?v=20261217i"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════
    मुख्य कोड — बदल्नु पर्दैन। सबै डाटा data.js मा छ।
@@ -1533,7 +1583,7 @@ function jstYMD(d){ /* जापानी समय अनुसार YYYY-MM-D
   try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d); }
   catch(e){ var t=new Date(d.getTime()+9*3600*1000); return t.getUTCFullYear()+'-'+pad2(t.getUTCMonth()+1)+'-'+pad2(t.getUTCDate()); }
 }
-var soft=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var soft=false;
 
 /* ── स्क्रोल प्रभाव ─────────────────────────────── */
 var io=(!soft && 'IntersectionObserver' in window)
@@ -1784,7 +1834,12 @@ var SSJ_GAL=(function(){
     if(!hp) return;
     HP=[]; G.forEach(function(a){ (a.photos||[]).forEach(function(p,i){ if(HP.length<12 && i<3) HP.push({a:a,i:i,p:p}); }); });
     HP=HP.slice(0,8);
-    hp.innerHTML=HP.map(function(x,k){ return '<button type="button" data-k="'+k+'" aria-label="'+esc(x.a.title)+'">'+imgTag(x.p,500,x.a.title)+'</button>'; }).join('');
+    var all=[]; G.forEach(function(a){ (a.photos||[]).forEach(function(p,i){ all.push({a:a,i:i,p:p}); }); });
+    HP=all;
+    var half=Math.ceil(all.length/2), rows=[all.slice(0,half),all.slice(half)];
+    hp.innerHTML=rows.map(function(row,r){ if(!row.length) return ''; var off=r?half:0;
+      var one=row.map(function(x,k){ return '<button type="button" data-k="'+(off+k)+'" aria-label="'+esc(x.a.title)+'">'+imgTag(x.p,500,x.a.title)+'</button>'; }).join('');
+      return '<div class="marq'+(r?' rev':'')+'"><div class="trk">'+one+one+'</div></div>'; }).join('');
     if(hpSec) hpSec.classList.toggle('is-empty',!HP.length);
   }
   function set(list){
@@ -1792,6 +1847,7 @@ var SSJ_GAL=(function(){
     years=[]; G.forEach(function(a){ if(a.years && years.indexOf(a.years)<0) years.push(a.years); });
     if(cur!=='*' && years.indexOf(cur)<0) cur='*';
     lim=24; chips(); draw(); home();
+    if(window.SSJ_ON_GAL) window.SSJ_ON_GAL(G);
   }
   function openAlbum(a,i){
     if(!a) return;
@@ -1902,6 +1958,71 @@ var SSJ_GAL=(function(){
     if(ok){ try{ localStorage.setItem(CK,JSON.stringify({t:Date.now(),d:got})); }catch(e){} }
   }
   for(var k in TABS) load(k,TABS[k]);
+})();
+
+/* ── मोसन: हिरो पृष्ठभूमि, ग्यालरी स्लाइड, रिपल, काउन्टर ── */
+(function(){
+  /* हिरो: समूह फोटोहरू पालैपालो */
+  var HB=['photos/gallery/agm15-7.jpg','photos/gallery/bbq26-8.jpg','photos/gallery/sthapana14-2.jpg','photos/gallery/teej26-4.jpg','photos/gallery/mela-2.jpg','photos/gallery/adh7-3.jpg'];
+  var bg=document.getElementById('heroBg');
+  if(bg){
+    var hero=bg.parentNode, dots=document.createElement('div'); dots.className='hero-dots'; hero.appendChild(dots);
+    var sl=HB.map(function(src,i){ var d=document.createElement('div'); d.className='sl'; d.setAttribute('data-src',src); bg.appendChild(d); var dt=document.createElement('i'); dots.appendChild(dt); return d; });
+    var cur=-1;
+    function load(i){ var d=sl[i]; if(d && !d.style.backgroundImage) d.style.backgroundImage='url("'+d.getAttribute('data-src')+'")'; }
+    function show(i){ load(i); load((i+1)%sl.length); if(cur>=0){ sl[cur].classList.remove('on'); dots.children[cur].classList.remove('on'); } cur=i; void sl[i].offsetWidth; sl[i].classList.add('on'); dots.children[i].classList.add('on'); }
+    var first=new Image(); first.onload=function(){ show(0); }; first.src=HB[0];
+    setInterval(function(){ if(document.hidden) return; show((cur+1)%sl.length); },6500);
+  }
+  /* ग्यालरी: छानिएका फोटोको स्वचालित स्लाइड */
+  var gs=document.getElementById('gShow'), gt=null;
+  function buildShow(G){
+    if(!gs) return; clearInterval(gt);
+    var L=[]; (G||[]).forEach(function(a){ (a.photos||[]).slice(0,2).forEach(function(p,i){ L.push({a:a,p:p,i:i}); }); });
+    L=L.slice(0,14);
+    if(!L.length){ gs.innerHTML=''; return; }
+    gs.innerHTML=L.map(function(x,k){ return '<div class="sl" data-k="'+k+'">'+imgTag(x.p,1600,x.a.title,k>1?undefined:false)+'</div>'; }).join('')+
+      '<div class="cap"><span></span><b></b></div><div class="bar"></div><button type="button" class="gbtn gp" aria-label="अघिल्लो">‹</button><button type="button" class="gbtn gn" aria-label="अर्को">›</button>';
+    var S=gs.querySelectorAll('.sl'), cap=gs.querySelector('.cap'), bar=gs.querySelector('.bar'), c=-1;
+    function go(i){ i=(i+S.length)%S.length; if(c>=0) S[c].classList.remove('on'); c=i; S[c].classList.add('on');
+      var x=L[c]; cap.classList.remove('in'); void cap.offsetWidth; cap.querySelector('b').textContent=x.a.title; cap.querySelector('span').textContent=x.a.date||''; cap.classList.add('in');
+      bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); }
+    function auto(){ clearInterval(gt); gt=setInterval(function(){ if(!document.hidden) go(c+1); },5000); }
+    gs.querySelector('.gp').onclick=function(e){ e.stopPropagation(); go(c-1); auto(); };
+    gs.querySelector('.gn').onclick=function(e){ e.stopPropagation(); go(c+1); auto(); };
+    gs.onclick=function(e){ if(e.target.closest('.gbtn')) return; var x=L[c]; if(x&&LB) LB.open((x.a.photos||[]).map(function(p){ return imgUrl(p,1600); }),x.a.title,x.a.date||'',x.i); };
+    var sx=null; gs.ontouchstart=function(e){ sx=e.touches[0].clientX; }; gs.ontouchend=function(e){ if(sx==null) return; var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40){ go(c+(dx<0?1:-1)); auto(); } sx=null; };
+    go(0); auto();
+  }
+  window.SSJ_ON_GAL=buildShow;
+  buildShow(typeof GALLERY!=='undefined'?GALLERY:[]);
+  /* मार्की: छुँदा रोकिने */
+  document.addEventListener('touchstart',function(e){ var m=e.target.closest&&e.target.closest('.marq'); if(m) m.classList.add('hold'); },{passive:true});
+  document.addEventListener('touchend',function(){ Array.prototype.forEach.call(document.querySelectorAll('.marq.hold'),function(m){ m.classList.remove('hold'); }); },{passive:true});
+  /* क्लिक रिपल */
+  document.addEventListener('pointerdown',function(e){
+    var b=e.target.closest&&e.target.closest('.btn,.galb,.tab,.quick,.sn .more,.rp'); if(!b) return;
+    var r=b.getBoundingClientRect(), s=Math.max(r.width,r.height), sp=document.createElement('span');
+    sp.className='rip'; sp.style.width=sp.style.height=s+'px'; sp.style.left=(e.clientX-r.left-s/2)+'px'; sp.style.top=(e.clientY-r.top-s/2)+'px';
+    b.appendChild(sp); setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); },650);
+  });
+  /* तथ्याङ्क गन्ती */
+  var done=false;
+  function count(){
+    if(done) return; done=true;
+    Array.prototype.forEach.call(document.querySelectorAll('.stats .stat b'),function(b){
+      var src=b.textContent.trim(), DV='०१२३४५६७८९', n=parseInt(src.replace(/[०-९]/g,function(c){ return DV.indexOf(c); }),10); if(!n) return;
+      var dev=/[०-९]/.test(src), t0=null;
+      function f(t){ if(!t0) t0=t; var p=Math.min(1,(t-t0)/1400), v=Math.round(n*(1-Math.pow(1-p,3)));
+        b.textContent=dev?String(v).replace(/\d/g,function(d){ return DV[d]; }):String(v); if(p<1) requestAnimationFrame(f); }
+      requestAnimationFrame(f);
+    });
+  }
+  setTimeout(count,500);
+  /* खण्ड देखिँदा क्रमशः आउने */
+  Array.prototype.forEach.call(document.querySelectorAll('.g-grid,.sn-list,.rp-list,.cards,.reg-grid'),function(g){ g.setAttribute('data-stag','1'); });
+  var mo=new MutationObserver(function(){ Array.prototype.forEach.call(document.querySelectorAll('[data-stag] > .reveal'),function(el,i){ if(!el.__d){ el.__d=1; var k=Array.prototype.indexOf.call(el.parentNode.children,el)%4; if(k) el.classList.add('d'+k); } }); });
+  mo.observe(document.body,{childList:true,subtree:true});
 })();
 
 /* ── स्याङ्जाका ठाउँ — फोटो ─────────────────────── */
@@ -2020,7 +2141,7 @@ var SSJ_GAL=(function(){
   window.addEventListener('resize',function(){ if(window.innerWidth>1099) setNav(false); });
   function onScroll(){ var y=window.scrollY||0; top.classList.toggle('scrolled',y>8); tt.classList.toggle('on',y>600); }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
-  tt.addEventListener('click',function(){ window.scrollTo({top:0,behavior:soft?'auto':'smooth'}); });
+  tt.addEventListener('click',function(){ setTimeout(function(){ window.scrollTo({top:0,behavior:'smooth'}); },30); });
   /* भाषा मेनु */
   var lb=$('langBtn'), lm=$('langMenu'), ls=$('langsw');
   if(lb&&lm){
@@ -2072,6 +2193,8 @@ watch();
 window.SSJ_ON_LANG=function(){ try{ if(window.SSJ_TICK) window.SSJ_TICK(); }catch(e){} };
 })();
 </script>
-<script>(function(){var L=(typeof LIFE_MEMBERS!=="undefined")?LIFE_MEMBERS:[];var ol=document.getElementById("lmList"),c=document.getElementById("lmCount"),q=document.getElementById("lmQ");if(!ol)return;var D="०१२३४५६७८९";function nd(n){return String(n).replace(/\d/g,function(x){return D[+x];});}c.textContent="("+nd(L.length)+" जना)";ol.innerHTML=L.map(function(n){var e=document.createElement("li");e.textContent=n;return e.outerHTML;}).join("");q.addEventListener("input",function(){var v=q.value.trim();[].forEach.call(ol.children,function(li){li.classList.toggle("hid",!!v&&li.textContent.indexOf(v)<0);});});})();</script>
+<script>(function(){var L=(typeof LIFE_MEMBERS!=="undefined")?LIFE_MEMBERS:[];var ol=document.getElementById("lmList"),c=document.getElementById("lmCount"),q=document.getElementById("lmQ");if(!ol)return;var D="०१२३४५६७८९";function nd(n){return String(n).replace(/\d/g,function(x){return D[+x];});}c.textContent="("+nd(L.length)+" जना)";ol.innerHTML=L.map(function(n){var e=document.createElement("li");e.textContent=n;return e.outerHTML;}).join("");q.addEventListener("input",function(){var v=q.value.trim();[].forEach.call(ol.children,function(li){li.classList.toggle("hid",!!v&&li.textContent.indexOf(v)<0);});});})();
+
+</script>
 </body>
 </html>
