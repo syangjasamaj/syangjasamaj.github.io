@@ -181,15 +181,19 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--marigold);outlin
     <div class="box">
       <h3>कार्यकाल छान्नुहोस्</h3>
       <select id="cmSel" onchange="loadCM()"></select>
+      <div class="acts"><button class="btn btn-line btn-sm" type="button" onclick="addCM()">➕ नयाँ कार्यकाल थप्ने</button></div>
+      <div class="warn">💡 अब कार्यसमिति "Website Admin" Google Sheet को "कार्यसमिति" ट्याबबाट पनि बदल्न मिल्छ — GitHub मा हाल्नु पर्दैन। Sheet मा भएको कार्यकाल यहाँको भन्दा अगाडि देखिन्छ।</div>
       <label>टिप्पणी</label>
       <input id="c_note" placeholder="अधिवेशन: २३ मार्च २०२५">
       <label>पदाधिकारी — हरेक लाइनमा एक जना</label>
       <textarea id="c_off" style="min-height:150px" placeholder="अध्यक्ष | वेद कार्की | photos/committee/bed-karki.jpg&#10;महासचिव | सागर मणि न्यौपाने"></textarea>
       <p class="hint">ढाँचा: <b>पद | नाम | फोटो</b> — फोटो नभए <b>पद | नाम</b> मात्र लेखे पुग्छ। फोटो पहिले GitHub को <b>photos/committee/</b> फोल्डरमा upload गर्नुहोस्।</p>
       <label>कार्यसमिति सदस्य — हरेक लाइनमा एक जना</label>
-      <textarea id="c_mem" style="min-height:130px" placeholder="अमन गुरुङ&#10;लक्ष्मण ढकाल"></textarea>
+      <textarea id="c_mem" style="min-height:130px" placeholder="अमन गुरुङ&#10;लक्ष्मण ढकाल | IMG_0350.jpeg"></textarea>
+      <p class="hint">ढाँचा: <b>नाम</b> वा <b>नाम | फोटो</b></p>
       <label>संरक्षक तथा सल्लाहकार — हरेक लाइनमा एक जना</label>
-      <textarea id="c_adv" style="min-height:110px"></textarea>
+      <textarea id="c_adv" style="min-height:110px" placeholder="संरक्षक | जिवन न्यौपाने | IMG_0408.jpeg"></textarea>
+      <p class="hint">ढाँचा: <b>पद | नाम | फोटो</b> वा <b>नाम</b> मात्र</p>
       <div class="acts"><button class="btn btn-fill" onclick="saveCM()">💾 यो कार्यकाल सुरक्षित</button></div>
       <div class="warn">सुरक्षित थिचेपछि "✅ कोड बनाउने" मा जानुहोस्।</div>
     </div>
@@ -501,15 +505,26 @@ function addRG(){ R.push({name:'नयाँ क्षेत्र',jp:'',lead:'
 drawRG();
 
 /* ── ४ · कार्यसमिति ── */
-$('cmSel').innerHTML = C.map(function(c,i){
-  return '<option value="'+i+'">'+c.term+' कार्यकाल · '+c.years+'</option>';
-}).join('');
+function lines(id){ return $(id).value.split('\n').map(function(l){return l.trim();}).filter(Boolean); }
+function drawCMSel(sel){
+  $('cmSel').innerHTML = C.map(function(c,i){
+    return '<option value="'+i+'">'+c.term+' कार्यकाल · '+c.years+'</option>';
+  }).join('');
+  if(sel!=null) $('cmSel').value=String(sel);
+}
+drawCMSel();
+function addCM(){
+  var term=prompt('नयाँ कार्यकालको नाम (जस्तै: आठौं)'); if(!term) return;
+  var years=prompt('वर्ष (जस्तै: २०२७–२०२९)')||'';
+  C.push({term:term.trim(),years:years.trim(),note:'',officers:[],members:[],advisors:[]});
+  drawCMSel(C.length-1); loadCM(); say(term+' कार्यकाल थपियो — नाम भरेर सुरक्षित थिच्नुहोस्',1);
+}
 function loadCM(){
   var c=C[+$('cmSel').value];
   $('c_note').value=c.note||'';
   $('c_off').value=(c.officers||[]).map(function(o){return o[0]+' | '+o[1]+(o[2]?' | '+o[2]:'');}).join('\n');
-  $('c_mem').value=(c.members||[]).join('\n');
-  $('c_adv').value=(c.advisors||[]).join('\n');
+  $('c_mem').value=(c.members||[]).map(function(m){return (typeof m==='string')?m:m.filter(Boolean).join(' | ');}).join('\n');
+  $('c_adv').value=(c.advisors||[]).map(function(a){return (typeof a==='string')?a:a.filter(function(x,k){return x||k===0;}).join(' | ');}).join('\n');
 }
 function saveCM(){
   var c=C[+$('cmSel').value];
@@ -517,8 +532,9 @@ function saveCM(){
   c.officers=$('c_off').value.split('\n').map(function(l){return l.trim();}).filter(Boolean)
     .map(function(l){var p=l.split('|');var a=[(p[0]||'').trim(),(p[1]||'').trim()];
       if((p[2]||'').trim()) a.push(p[2].trim()); return a;});
-  c.members=$('c_mem').value.split('\n').map(function(l){return l.trim();}).filter(Boolean);
-  c.advisors=$('c_adv').value.split('\n').map(function(l){return l.trim();}).filter(Boolean);
+  /* सदस्य: "नाम" वा "नाम | फोटो" ; सल्लाहकार: "नाम" वा "पद | नाम | फोटो" */
+  c.members=lines('c_mem').map(function(l){var p=l.split('|').map(function(x){return x.trim();}); return (p.length>1&&p[1])?[p[0],p[1]]:p[0];});
+  c.advisors=lines('c_adv').map(function(l){var p=l.split('|').map(function(x){return x.trim();}); if(p.length<2) return p[0]; var a=[p[0],p[1]]; if(p[2]) a.push(p[2]); return a;});
   say(c.term+' कार्यकाल सुरक्षित भयो ✓',1);
 }
 if(C.length) loadCM();
@@ -558,7 +574,7 @@ function build(){
     return '  {\n    term:'+q(c.term)+', years:'+q(c.years)+', note:'+q(c.note||'')+',\n'+
       '    officers:['+(c.officers||[]).map(function(x){return '['+x.map(q).join(',')+']';}).join(',')+'],\n'+
       '    members:['+(c.members||[]).map(function(m){return (typeof m==='string')?q(m):'['+m.map(q).join(',')+']';}).join(',')+'],\n'+
-      '    advisors:['+(c.advisors||[]).map(q).join(',')+']\n  }';
+      '    advisors:['+(c.advisors||[]).map(function(a){return (typeof a==='string')?q(a):'['+a.map(q).join(',')+']';}).join(',')+']\n  }';
   }).join(',\n') + '\n];\n\n';
 
   o += 'var EVENTS = [\n' + E.map(function(e){
