@@ -2075,18 +2075,15 @@ var SSJ_GAL=(function(){
       var rg=D.regions.filter(function(r){ return on(r[0]) && r[1]; }).map(function(r){ return {name:r[1],jp:r[2],lead:r[3],est:r[4],hq:asc(r[5])==='हो'}; });
       if(rg.length){ try{ REGIONS=rg; }catch(e){} window.REGIONS=rg; window.SSJ_REG(); }
     }
-    /* इतिहास: Sheet का घटना data.js को सूचीमा थपिन्छन् (उही शीर्षक भए बदलिन्छ, देखाउने=होइन भए लुक्छ) */
-    if(D.history && window.SSJ_TL && typeof TIMELINE!=='undefined'){
-      if(!window.SSJ_TL0) window.SSJ_TL0=TIMELINE.slice();
-      var tl=window.SSJ_TL0.slice(), ch=false;
+    /* इतिहास: Sheet मा घटना भए Sheet को सूची नै पूरा इतिहास बन्छ (Sheet कै क्रममा; देखाउने=होइन भए लुक्छ) */
+    if(D.history && window.SSJ_TL){
+      var tl=[], any=false;
       D.history.forEach(function(r){
-        var ti=(r[2]||'').trim(); if(!ti) return; ch=true;
-        var it={date:r[1],title:ti,text:r[3]||'',big:asc(r[4])==='हो'}; if((r[5]||'').trim()) it.photo=r[5].trim();
-        var at=-1; tl.forEach(function(t,i){ if(t.title===ti) at=i; });
-        if(!on(r[0])){ if(at>=0) tl.splice(at,1); return; }
-        if(at>=0) tl[at]=it; else tl.push(it);
+        var ti=(r[2]||'').trim(); if(!ti) return; any=true; if(!on(r[0])) return;
+        var it={date:r[1],title:ti,text:r[3]||''}; if(asc(r[4])==='हो') it.big=true; if((r[5]||'').trim()) it.photo=r[5].trim();
+        tl.push(it);
       });
-      if(ch){ try{ TIMELINE=tl; }catch(e){} window.TIMELINE=tl; window.SSJ_TL(); }
+      if(any){ try{ TIMELINE=tl; }catch(e){} window.TIMELINE=tl; window.SSJ_TL(); }
     }
     /* उपयोगी लिंक */
     if(D.links && window.SSJ_LK){
