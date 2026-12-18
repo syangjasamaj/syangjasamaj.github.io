@@ -1657,6 +1657,21 @@ html[lang="ja"] .kicker,html[lang="ja"] .count-tag,html[lang="ja"] .eyebrow,html
 <a class="totop" id="toTop" href="#top" aria-label="गृहपृष्ठ" title="गृहपृष्ठ"><svg aria-hidden="true"><use href="#i-home"/></svg></a>
 
 <script src="i18n.js?v=20261217o" defer></script>
+<script>
+/* ── Sheet को "वेबसाइट पाठ" ट्याबबाट बदल्न मिल्ने शीर्षकहरूलाई id दिने ──
+   id: भागको id + . + प्रकार (kicker / h1 / h2 / h3 / p) + क्रम। */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('section[id]'),function(sec){
+    var n={};
+    Array.prototype.forEach.call(sec.querySelectorAll('.kicker,h1,h2,h3,.sec-head p,.hero p'),function(el){
+      if(el.children.length || el.id || !el.textContent.trim()) return;
+      var k=el.classList.contains('kicker')?'kicker':el.tagName.toLowerCase();
+      n[k]=(n[k]||0)+1;
+      el.setAttribute('data-tk',sec.id+'.'+k+(n[k]>1?n[k]:''));
+    });
+  });
+})();
+</script>
 <script src="data.js?v=20261218a"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════
@@ -1708,14 +1723,16 @@ var S=(typeof SITE!=='undefined')?SITE:{};
 /* ── क्षेत्रीय समिति ────────────────────────────── */
 (function(){
   var el=$('regionList'); if(!el||typeof REGIONS==='undefined') return;
-  el.innerHTML=REGIONS.map(function(r,i){
+  window.SSJ_REG=function(){ draw(); watch(); };
+  draw();
+  function draw(){ el.innerHTML=REGIONS.map(function(r,i){
     return '<article class="region reveal'+(r.hq?' is-hq':'')+'">'+
       '<span class="rn" aria-hidden="true">'+devN(i+1)+'</span>'+
       '<h3>'+esc(r.name)+(r.hq?'<span class="badge-hq">HQ</span>':'')+'</h3>'+
       (r.jp?'<p class="jp">'+esc(r.jp)+'</p>':'')+
       '<p class="lead">'+esc(r.lead)+'</p>'+
       (r.est?'<span class="est">'+esc(r.est)+'</span>':'')+'</article>';
-  }).join('');
+  }).join(''); }
   /* जापानीमा नाम र 日本語 label उस्तै भए दोहोरिने नदेखाउने */
   document.addEventListener('ssj:lang',function(){ setTimeout(function(){ Array.prototype.forEach.call(el.querySelectorAll('.region'),function(r){ var h=r.querySelector('h3'), jp=r.querySelector('.jp'); if(!h||!jp) return; var nm=(h.firstChild&&h.firstChild.textContent||'').trim(); jp.hidden=(curLang()==='ja' && jp.textContent.trim()===nm); }); },80); });
 })();
@@ -1723,13 +1740,15 @@ var S=(typeof SITE!=='undefined')?SITE:{};
 /* ── इतिहास टाइमलाइन ────────────────────────────── */
 (function(){
   var el=$('timeline'); if(!el||typeof TIMELINE==='undefined') return;
-  el.innerHTML=TIMELINE.map(function(t){
+  window.SSJ_TL=function(){ draw(); watch(); };
+  draw();
+  function draw(){ el.innerHTML=TIMELINE.map(function(t){
     return '<div class="tl-item reveal'+(t.big?' is-big':'')+'"><span class="tl-date">'+esc(t.date)+'</span><div class="tl-card">'+
       '<h3>'+esc(t.title)+'</h3>'+
       '<p>'+esc(t.text)+'</p>'+
-      (t.photo?'<div class="tl-ph"><img src="'+esc(t.photo)+'" alt="'+esc(t.title)+'" loading="lazy" decoding="async"></div>':'')+
+      (t.photo?'<div class="tl-ph">'+imgTag(t.photo,900,t.title)+'</div>':'')+
       '</div></div>';
-  }).join('');
+  }).join(''); }
 })();
 
 /* ── कार्यसमिति ─────────────────────────────────── */
@@ -1745,14 +1764,19 @@ var S=(typeof SITE!=='undefined')?SITE:{};
   function group(cls,title,html){ return '<div class="mem-group '+cls+'"><h4>'+title+'</h4>'+html+'</div>'; }
   function ocard(role,name,photo,lead,note){
     var ini=(name||'?').trim().charAt(0);
-    var ph=photo?'<img src="'+esc(photo)+'" alt="'+esc(name)+'" loading="lazy" decoding="async" width="300" height="300">':esc(ini);
+    var ph=photo?'<img src="'+esc(imgUrl(photo,600))+'" data-src="'+esc(photo)+'" alt="'+esc(name)+'" loading="lazy" decoding="async" width="300" height="300" onerror="imgFallback(this)">':esc(ini);
     return '<div class="oc'+(lead?' lead':'')+'"><div class="ph">'+ph+'</div><div>'+
       (role?'<div class="role">'+esc(role)+'</div>':'')+'<div class="nm">'+esc(name)+'</div>'+
       (lead&&note?'<div class="ld-note">'+esc(note)+'</div>':'')+'</div></div>';
   }
-  tabsEl.innerHTML=COMMITTEES.map(function(c,i){
-    return '<button class="tab" type="button" role="tab" id="tab'+i+'" data-i="'+i+'" aria-selected="false" aria-controls="panel">'+esc(c.term)+'</button>';
-  }).join('');
+  /* Sheet बाट नयाँ विवरण आए फेरि बनाउन मिल्ने */
+  function drawTabs(){
+    tabsEl.innerHTML=COMMITTEES.map(function(c,i){
+      return '<button class="tab" type="button" role="tab" id="tab'+i+'" data-i="'+i+'" aria-selected="false" aria-controls="panel">'+esc(c.term)+'</button>';
+    }).join('');
+    showTerm(COMMITTEES.length-1);
+  }
+  window.SSJ_COMM=drawTabs;
   function showTerm(i){
     var c=COMMITTEES[i]; if(!c) return;
     var out='<div class="panel-head"><h3>'+esc(c.term)+' कार्यकाल · '+esc(c.years)+'</h3>'+(c.note?'<span>'+esc(c.note)+'</span>':'')+'</div>';
@@ -1787,7 +1811,7 @@ var S=(typeof SITE!=='undefined')?SITE:{};
     var nx=null; if(e.key==='ArrowRight') nx=(cur+1)%bs.length; if(e.key==='ArrowLeft') nx=(cur-1+bs.length)%bs.length; if(e.key==='Home') nx=0; if(e.key==='End') nx=bs.length-1;
     if(nx!==null){ e.preventDefault(); showTerm(nx); bs[nx].focus(); }
   });
-  showTerm(COMMITTEES.length-1);
+  drawTabs();
 })();
 
 /* ── कार्यक्रम प्रणाली ─────────────────────────────
@@ -1958,7 +1982,7 @@ var SSJ_GAL=(function(){
    सूचना, कार्यक्रम, ग्यालरी र प्रतिवेदन Google Sheet मा लेखेपछि यहाँ आफैँ देखिन्छ।
    Sheet नखुले data.js कै सामग्री देखिन्छ। */
 (function(){
-  var ID='1P3pnnzPUf1H8fK5936i-eUQV3NZOLPGP2DFnkFbJucY', TABS={notice:101,events:102,albums:103,photos:104,reports:105};
+  var ID='1P3pnnzPUf1H8fK5936i-eUQV3NZOLPGP2DFnkFbJucY', TABS={notice:101,events:102,albums:103,photos:104,reports:105,committee:106,text:107,regions:108,history:109,links:110};
   var MN=['जनवरी','फेब्रुअरी','मार्च','अप्रिल','मे','जुन','जुलाई','अगस्ट','सेप्टेम्बर','अक्टोबर','नोभेम्बर','डिसेम्बर'];
   function asc(s){ return String(s||'').replace(/[०-९]/g,function(c){ return String(DEV.indexOf(c)); }).trim(); }
   function ymd(s){ s=asc(s).replace(/[\/.年月]/g,'-').replace(/日/,''); var m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); return m?(m[1]+'-'+pad2(m[2])+'-'+pad2(m[3])):''; }
@@ -2020,6 +2044,55 @@ var SSJ_GAL=(function(){
       });
       if(al.length) SSJ_GAL.set(al);
     }
+    /* कार्यसमिति: Sheet मा भएको कार्यकालले data.js को उही कार्यकाल बदल्छ, नयाँ भए पछाडि थपिन्छ */
+    if(D.committee && D.committee.length && typeof COMMITTEES!=='undefined' && window.SSJ_COMM){
+      var T={}, order=[];
+      D.committee.forEach(function(r){
+        if(!on(r[0]) || !r[1] || !r[5]) return;
+        var k=r[1].trim(), g=(r[3]||'').trim(), role=(r[4]||'').trim(), nm=r[5].trim(), ph=(r[6]||'').trim();
+        var t=T[k]; if(!t){ t=T[k]={term:k,years:(r[2]||'').trim(),note:'',officers:[],members:[],advisors:[]}; order.push(k); }
+        if(!t.years && r[2]) t.years=r[2].trim();
+        if(r[7] && !t.note) t.note=r[7].trim();
+        if(/सल्लाह|संरक्षक/.test(g)) t.advisors.push(ph?[role,nm,ph]:(role?role+': '+nm:nm));
+        else if(/सदस्य/.test(g)) t.members.push(ph?[nm,ph]:(role?role+': '+nm:nm));
+        else t.officers.push(ph?[role,nm,ph]:[role,nm]);
+      });
+      if(order.length){
+        var list=COMMITTEES.slice();
+        order.forEach(function(k){ var at=-1; list.forEach(function(c,i){ if(c.term===k) at=i; }); if(at>=0) list[at]=T[k]; else list.push(T[k]); });
+        try{ COMMITTEES=list; }catch(e){} window.COMMITTEES=list; window.SSJ_COMM();
+      }
+    }
+    /* शीर्षक र पाठ: "नयाँ पाठ" लेखेको भए त्यही देखाउने */
+    if(D.text){
+      D.text.forEach(function(r){
+        var k=(r[1]||'').trim(), v=(r[3]||'').trim(); if(!k || !v) return;
+        Array.prototype.forEach.call(document.querySelectorAll('[data-tk="'+k.replace(/"/g,'')+'"]'),function(el){ if(el.textContent!==v) el.textContent=v; });
+      });
+    }
+    /* क्षेत्रीय समिति: Sheet मा भए पूरै सूची त्यहीँबाट */
+    if(D.regions && window.SSJ_REG){
+      var rg=D.regions.filter(function(r){ return on(r[0]) && r[1]; }).map(function(r){ return {name:r[1],jp:r[2],lead:r[3],est:r[4],hq:asc(r[5])==='हो'}; });
+      if(rg.length){ try{ REGIONS=rg; }catch(e){} window.REGIONS=rg; window.SSJ_REG(); }
+    }
+    /* इतिहास: Sheet का घटना data.js को सूचीमा थपिन्छन् (उही शीर्षक भए बदलिन्छ, देखाउने=होइन भए लुक्छ) */
+    if(D.history && window.SSJ_TL && typeof TIMELINE!=='undefined'){
+      if(!window.SSJ_TL0) window.SSJ_TL0=TIMELINE.slice();
+      var tl=window.SSJ_TL0.slice(), ch=false;
+      D.history.forEach(function(r){
+        var ti=(r[2]||'').trim(); if(!ti) return; ch=true;
+        var it={date:r[1],title:ti,text:r[3]||'',big:asc(r[4])==='हो'}; if((r[5]||'').trim()) it.photo=r[5].trim();
+        var at=-1; tl.forEach(function(t,i){ if(t.title===ti) at=i; });
+        if(!on(r[0])){ if(at>=0) tl.splice(at,1); return; }
+        if(at>=0) tl[at]=it; else tl.push(it);
+      });
+      if(ch){ try{ TIMELINE=tl; }catch(e){} window.TIMELINE=tl; window.SSJ_TL(); }
+    }
+    /* उपयोगी लिंक */
+    if(D.links && window.SSJ_LK){
+      var lk=D.links.filter(function(r){ return on(r[0]) && r[1] && r[2]; }).map(function(r){ return {name:r[1],url:r[2],desc:r[3]}; });
+      if(lk.length){ try{ LINKS=lk; }catch(e){} window.LINKS=lk; window.SSJ_LK(); }
+    }
     /* प्रतिवेदन */
     if(D.reports!==undefined && D.reports!==null){
       renderReports(D.reports.filter(function(r){ return on(r[0]) && r[2] && r[4]; }).map(function(r){ return {year:r[1],title:r[2],type:r[3],pdf:r[4],desc:r[5]}; }));
@@ -2028,6 +2101,8 @@ var SSJ_GAL=(function(){
 
   /* पहिले सुरक्षित गरेको प्रति (छिटो देखाउन) */
   var CK='ssj_cms_v1';
+  /* पेजका सबै भाग बनिसकेपछि मात्र Sheet को सामग्री लगाउने */
+  setTimeout(function(){
   try{ var c=JSON.parse(localStorage.getItem(CK)||'null'); if(c && c.t && (Date.now()-c.t)<7*864e5) apply(c.d); }catch(e){}
 
   function cell(c){ if(!c) return ''; var v=(c.f!=null && c.f!=='')?c.f:c.v; return v==null?'':String(v).trim(); }
@@ -2049,6 +2124,7 @@ var SSJ_GAL=(function(){
     if(ok){ try{ localStorage.setItem(CK,JSON.stringify({t:Date.now(),d:got})); }catch(e){} }
   }
   for(var k in TABS) load(k,TABS[k]);
+  },0);
 })();
 
 /* ── मोसन: हिरो पृष्ठभूमि, ग्यालरी स्लाइड, रिपल, काउन्टर ── */
@@ -2252,7 +2328,9 @@ var SSJ_GAL=(function(){
 /* ── उपयोगी लिंक ───────────────────────────────── */
 (function(){
   var g=$('lkGrid'); if(!g||typeof LINKS==='undefined') return;
-  g.innerHTML=LINKS.map(function(l){ return '<a class="lk reveal" href="'+esc(l.url)+'" target="_blank" rel="noopener"><h3>'+esc(l.name)+'</h3>'+(l.desc?'<p>'+esc(l.desc)+'</p>':'')+'</a>'; }).join('');
+  window.SSJ_LK=function(){ draw(); watch(); };
+  draw();
+  function draw(){ g.innerHTML=LINKS.map(function(l){ return '<a class="lk reveal" href="'+esc(l.url)+'" target="_blank" rel="noopener"><h3>'+esc(l.name)+'</h3>'+(l.desc?'<p>'+esc(l.desc)+'</p>':'')+'</a>'; }).join(''); }
 })();
 
 /* ── हेडर, मेनु, माथि जाने ─────────────────────── */
